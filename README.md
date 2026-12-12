@@ -7,30 +7,78 @@
 
 LIFEWAY is one web platform that connects emergency vehicles, hospitals, fire & rescue, traffic police and the public during an emergency — built so a dispatcher can see an incident, assign the nearest vehicle, find the right hospital, and warn traffic police as the vehicle approaches each junction, all in a couple of clicks.
 
+## The problem
+
+In an emergency, delays come from three places: the dispatcher doesn't know which vehicle is truly closest, the hospital isn't warned, and traffic police don't know a vehicle is coming until it's at the junction. LIFEWAY puts all three on one screen.
+
+## Demo
+
+- **Demo video (2 min):** https://youtu.be/CAV72pvYB0w?si=BoKPxxX49HMImhzo
+- **Pitch deck:** `docs/LIFEWAY_Hackathon.pdf`
+
 ## Repository layout
 
 ```
 lifeway/
-├── README.md              You are here
-├── docs/
-│   └── LIFEWAY_Hackathon.pdf   Pitch deck
-├── frontend/               React + Vite + Tailwind + Leaflet app (the demo)
-│   └── (HTML/CSS/JS or React files)
-├── backend/                 Placeholder for a future Flask/Node.js backend
-│   └── (Flask/Node.js files)
+├── README.md
+├── docs/LIFEWAY_Hackathon.pdf     Pitch deck
+├── frontend/                      React + Vite + Tailwind + Leaflet app
+├── backend/                       Flask API + simulation engine
+│   ├── app.py                     Registers the blueprints below
+│   ├── requirements.txt
+│   ├── models/store.py            In-memory state (vehicles, incidents, alerts)
+│   ├── routes/                    vehicles, incidents, hospitals, alerts, simulate, health
+│   └── utils/                     geo.py (distance/ETA), validation.py
 ├── demo/
-│   └── screenshots/ or demo-video-link.md
+│   ├── demo-video-link.md
+│   └── screenshots/
 └── LICENSE
 ```
+
+## API at a glance
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Backend up? (drives the navbar badge) |
+| GET | `/vehicles?type=&status=` | List / filter vehicles |
+| GET | `/vehicles/<id>` | One vehicle |
+| POST | `/incidents` | Report `{type, location:[lat,lng], note}` |
+| GET | `/incidents/<id>/nearest-vehicles` | Ranked vehicles with distance + ETA |
+| POST | `/incidents/<id>/assign` | Assign `{vehicleId}` |
+| GET | `/hospitals/nearest?lat=&lng=&facility=&limit=` | Ranked hospitals |
+| GET | `/alerts`, `/junctions`, `/road-segments` | Police alerts, map data |
+| POST | `/simulate/trigger-accident`, `/simulate/reset` | Demo controls |
 
 ## Tech stack
 
 - **Frontend:** React + Vite + Tailwind CSS
 - **Maps:** Leaflet + OpenStreetMap (no API key required)
 - **Data:** local mock JSON files (`frontend/src/data/`) + an in-browser simulation engine (`frontend/src/hooks/useSimulation.js`)
-- **Backend:** none required for the demo. The frontend is structured (one `AppContext`, clean data shapes) so a Flask or Node.js + Firebase backend can be dropped in later without a rewrite — see `backend/README.md`.
+- **Backend:** optional. The frontend simulates everything client-side, but `backend/` provides a Flask API + background simulation over the same mock data. See `backend/README.md`.
 
 ## Getting started
+
+The frontend and backend are now wired together as one real app: the React app calls the Flask API over HTTP for every incident, assignment, hospital lookup and alert, and polls it for live vehicle positions. If the backend isn't running, the frontend automatically falls back to simulating everything client-side instead — so it still works as a standalone demo either way. A badge in the top navbar shows which mode you're in ("Live backend" vs "Local simulation").
+
+**Run the full stack (recommended — two terminals):**
+
+```bash
+# Terminal 1 — backend
+cd backend
+pip install -r requirements.txt
+python app.py
+# -> http://localhost:5000
+
+# Terminal 2 — frontend
+cd frontend
+npm install
+npm run dev
+# -> http://localhost:5173
+```
+
+Open `http://localhost:5173`. Once both are running, the navbar badge should say **Live backend**, and the backend's own background thread drives vehicle movement and police alerts — not the browser.
+
+**Run frontend only (backend not required):**
 
 ```bash
 cd frontend
@@ -38,7 +86,7 @@ npm install
 npm run dev
 ```
 
-Then open the URL Vite prints (usually `http://localhost:5173`).
+The navbar badge will say **Local simulation (backend offline)** and everything still works — this was the original demo mode and is kept as an automatic fallback.
 
 To build a static production bundle:
 
@@ -94,5 +142,6 @@ Chennai-like placeholder city layout: 6 ambulances (A-01…A-06), 2 fire engines
 ## Known limitations (by design, for the demo)
 
 - Distances are straight-line (haversine), not routed road distance.
-- The simulation engine runs entirely client-side; refreshing the page resets it.
+- With the backend offline, the simulation runs entirely client-side and refreshing the page resets it. With the backend online, state lives in the Flask process's memory and resets when it restarts — there's still no real database.
 - No authentication — "Demo login" is mock role selection only.
+- The backend's background simulation thread is global (one simulated city, not per-user), which is fine for a single-demo hackathon setup but wouldn't suit multiple concurrent users.
