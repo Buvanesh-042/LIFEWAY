@@ -1,0 +1,8 @@
+[
+  { "id": "J-01", "name": "Sample Junction - Anna Salai", "lat": 13.0700, "lng": 80.2450 },
+  { "id": "J-02", "name": "Sample Junction - Mount Road", "lat": 13.0560, "lng": 80.2280 },
+  { "id": "J-03", "name": "Sample Junction - Nungambakkam", "lat": 13.0430, "lng": 80.2300 },
+  { "id": "J-04", "name": "Sample Junction - OMR Entry", "lat": 13.0820, "lng": 80.2380 },
+  { "id": "J-05", "name": "Sample Junction - ECR Link", "lat": 13.0300, "lng": 80.2450 },
+  { "id": "J-06", "name": "Sample Junction - Central", "lat": 13.0620, "lng": 80.2350 }
+]

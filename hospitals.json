@@ -1,0 +1,7 @@
+[
+  { "id": "H-01", "name": "Sample General Hospital", "address": "12 Anna Salai, Sample City", "phone": "+91 XXXXX XXXX1", "lat": 13.0658, "lng": 80.2391, "facilities": ["Trauma", "ICU", "Blood bank"] },
+  { "id": "H-02", "name": "Sample City Medical Centre", "address": "45 Mount Road, Sample City", "phone": "+91 XXXXX XXXX2", "lat": 13.0512, "lng": 80.2210, "facilities": ["General emergency", "ICU"] },
+  { "id": "H-03", "name": "Sample Trauma & Care Hospital", "address": "7 Nungambakkam High Rd, Sample City", "phone": "+91 XXXXX XXXX3", "lat": 13.0401, "lng": 80.2338, "facilities": ["General emergency"] },
+  { "id": "H-04", "name": "Sample Life Hospital", "address": "88 OMR, Sample City", "phone": "+91 XXXXX XXXX4", "lat": 13.0890, "lng": 80.2290, "facilities": ["Trauma", "ICU", "General emergency"] },
+  { "id": "H-05", "name": "Sample Community Hospital", "address": "3 ECR, Sample City", "phone": "+91 XXXXX XXXX5", "lat": 13.0209, "lng": 80.2509, "facilities": ["Blood bank", "General emergency"] }
+]

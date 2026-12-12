@@ -1,0 +1,10 @@
+[
+  { "id": "A-01", "type": "ambulance", "reg": "TN-00-AB-1001", "status": "available", "crew": "[Driver Name]", "lat": 13.0827, "lng": 80.2707, "base": [13.0827, 80.2707], "destination": null, "path": [] },
+  { "id": "A-02", "type": "ambulance", "reg": "TN-00-AB-1002", "status": "available", "crew": "[Driver Name]", "lat": 13.0674, "lng": 80.2376, "base": [13.0674, 80.2376], "destination": null, "path": [] },
+  { "id": "A-03", "type": "ambulance", "reg": "TN-00-AB-1003", "status": "available", "crew": "[Driver Name]", "lat": 13.0500, "lng": 80.2121, "base": [13.0500, 80.2121], "destination": null, "path": [] },
+  { "id": "A-04", "type": "ambulance", "reg": "TN-00-AB-1004", "status": "on duty", "crew": "[Driver Name]", "lat": 13.0358, "lng": 80.2297, "base": [13.0358, 80.2297], "destination": null, "path": [] },
+  { "id": "A-05", "type": "ambulance", "reg": "TN-00-AB-1005", "status": "available", "crew": "[Driver Name]", "lat": 13.0988, "lng": 80.2452, "base": [13.0988, 80.2452], "destination": null, "path": [] },
+  { "id": "A-06", "type": "ambulance", "reg": "TN-00-AB-1006", "status": "available", "crew": "[Driver Name]", "lat": 13.0120, "lng": 80.2412, "base": [13.0120, 80.2412], "destination": null, "path": [] },
+  { "id": "F-01", "type": "fire", "reg": "TN-00-FR-2001", "status": "available", "crew": "[Firefighter Name]", "lat": 13.0756, "lng": 80.2186, "base": [13.0756, 80.2186], "destination": null, "path": [] },
+  { "id": "F-02", "type": "fire", "reg": "TN-00-FR-2002", "status": "available", "crew": "[Firefighter Name]", "lat": 13.0450, "lng": 80.2550, "base": [13.0450, 80.2550], "destination": null, "path": [] }
+]

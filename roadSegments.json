@@ -1,0 +1,12 @@
+[
+  { "id": "R-01", "name": "Anna Salai Stretch", "risk": "high", "reason": "18 past accidents, heavy congestion", "coords": [[13.0827,80.2707],[13.0700,80.2450]] },
+  { "id": "R-02", "name": "Mount Road Flyover", "risk": "high", "reason": "12 past accidents, poor visibility at night", "coords": [[13.0700,80.2450],[13.0560,80.2280]] },
+  { "id": "R-03", "name": "Nungambakkam Link", "risk": "moderate", "reason": "6 past accidents, school zone traffic", "coords": [[13.0560,80.2280],[13.0430,80.2300]] },
+  { "id": "R-04", "name": "OMR Entry Ramp", "risk": "moderate", "reason": "8 past accidents, merging traffic", "coords": [[13.0988,80.2452],[13.0820,80.2380]] },
+  { "id": "R-05", "name": "ECR Coastal Link", "risk": "low", "reason": "2 past accidents, light traffic", "coords": [[13.0300,80.2450],[13.0120,80.2412]] },
+  { "id": "R-06", "name": "Central Ring Road", "risk": "moderate", "reason": "9 past accidents, signal congestion", "coords": [[13.0620,80.2350],[13.0500,80.2121]] },
+  { "id": "R-07", "name": "West Bypass", "risk": "low", "reason": "3 past accidents, recently resurfaced", "coords": [[13.0500,80.2121],[13.0358,80.2297]] },
+  { "id": "R-08", "name": "Harbour Approach", "risk": "high", "reason": "15 past accidents, heavy truck traffic", "coords": [[13.0674,80.2376],[13.0756,80.2186]] },
+  { "id": "R-09", "name": "South Connector", "risk": "low", "reason": "1 past accident, wide carriageway", "coords": [[13.0358,80.2297],[13.0209,80.2509]] },
+  { "id": "R-10", "name": "North Industrial Road", "risk": "moderate", "reason": "7 past accidents, poor street lighting", "coords": [[13.0120,80.2412],[13.0450,80.2550]] }
+]
